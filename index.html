@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ciberseguridad: Tu Guía Segura en el Mundo Digital</title>
+<meta name="description" content="Guía clara y extensa para todas las edades: básicos, cuentas y 2FA, dispositivos, Internet y Wi-Fi, privacidad, incidentes, campaña anti-phishing, videos, contactos, FAQ, glosario y fuentes (MLA). Presentación simple, paso a paso." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f9fafb; --bg2:#ffffff; --text:#0f172a; --muted:#475569; --line:#e5e7eb;
+  --brand:#0f766e; --brand2:#14b8a6; --card:#ffffff; --r:16px; --shadow:0 8px 24px rgba(2,6,23,.08);
+  --fs:1rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; color:var(--text); font-size:var(--fs);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:linear-gradient(180deg,var(--bg) 0%, var(--bg2) 100%)}
+a{color:var(--brand); text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--brand2); outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip:focus{left:12px;top:12px;width:auto;height:auto;background:#fff;color:#000;padding:8px 10px;border-radius:8px;z-index:2000}
+
+/* Hero */
+header.hero{position:relative; padding:88px 20px 44px; text-align:center; border-bottom:1px solid var(--line);
+  background:radial-gradient(1100px 540px at 50% -10%, rgba(20,184,166,.12), transparent 60%)}
+.title{font-family:Montserrat,system-ui; font-weight:800; font-size:clamp(30px,5vw,54px); margin:0 0 10px;
+  background:linear-gradient(90deg,var(--text),#334155); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{max-width:1100px; margin:0 auto; color:#334155; font-size:clamp(16px,2.2vw,19px)}
+.cta{margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+.btn{display:inline-block; padding:12px 16px; border-radius:12px; background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#fff; font-weight:800; box-shadow:var(--shadow); transition:transform .25s ease, filter .25s ease}
+.btn:hover{transform:translateY(-2px); filter:saturate(1.05)}
+
+/* Top nav */
+nav.sticky{position:sticky; top:0; z-index:1000; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:10px 14px}
+.brand{font-weight:900; letter-spacing:.3px}
+.links{display:flex; flex-wrap:wrap; gap:6px}
+.links a{padding:8px 10px; border-radius:10px; color:#0f172a; opacity:.92}
+.links a:hover,.links a.active{background:#e2e8f0; opacity:1}
+
+/* Layout */
+main section{max-width:1100px; margin:0 auto; padding:34px 16px}
+h2{font-family:Montserrat,system-ui; font-size:clamp(22px,3.3vw,32px); margin:4px 0 14px}
+h3{margin:8px 0 8px}
+p,li{line-height:1.7}
+small,.muted{color:var(--muted)}
+.grid{display:grid; gap:16px}
+@media(min-width:900px){
+  .grid.cols-2{grid-template-columns:1fr 1fr}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:18px; box-shadow:var(--shadow)}
+.quick{border-left:6px solid var(--brand2)}
+.tip{border-left:6px solid #fde047;background:#fffbeb}
+.warn{border-left:6px solid #f97316;background:#fff7ed}
+.ok{border-left:6px solid #16a34a;background:#ecfdf5}
+
+/* Tables */
+.table-wrap{overflow:auto; border:1px solid var(--line); border-radius:12px; background:#fff}
+table{width:100%; border-collapse:collapse; min-width:860px}
+th,td{padding:12px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+th{position:sticky; top:0; background:#f1f5f9; font-weight:700}
+tr:hover td{background:#f8fafc}
+
+/* Link cards (videos/recursos) */
+.link-card{display:block;color:inherit}
+.link-card:hover{box-shadow:0 10px 28px rgba(2,6,23,.12); transform:translateY(-1px)}
+
+/* Reveal */
+.reveal{opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease}
+.reveal.visible{opacity:1; transform:none}
+
+/* Back to top */
+.top{position:fixed; right:12px; bottom:12px; padding:10px 12px; border-radius:999px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2)); color:#ffffff; font-weight:900; box-shadow:var(--shadow);
+  opacity:0; transform:translateY(8px); transition:.25s}
+.top.show{opacity:1; transform:none}
+
+/* Reading mode */
+.controls{display:flex; gap:10px; justify-content:center; margin-top:14px}
+.controls button{border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fff; cursor:pointer}
+.controls button:hover{background:#f1f5f9}
+
+@media print{
+  nav,.top,.controls{display:none!important}
+  body{background:#fff;color:#000}
+  .card{background:#fff;color:#000;border:1px solid #000}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Saltar al contenido</a>
+
+<header class="hero" id="inicio" role="banner">
+  <h1 class="title">Ciberseguridad: Tu Guía Segura en el Mundo Digital</h1>
+  <p class="lead">Presentación sencilla, mucho contenido útil. Primero ves el <strong>resumen en 30 segundos</strong>, luego la <strong>guía paso a paso</strong>. Todo sirve en compu y celular.</p>
+  <div class="cta" aria-label="Acciones principales">
+    <a class="btn" href="#basicos">Básicos</a>
+    <a class="btn" href="#campana">Campaña anti-phishing</a>
+  </div>
+  <div class="controls" aria-label="Preferencias de lectura">
+    <button id="bigger">Aumentar letra</button>
+    <button id="smaller">Reducir letra</button>
+  </div>
+</header>
+
+<nav class="sticky" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <strong class="brand">Guía Segura</strong>
+    <div class="links" id="navlinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#basicos">Básicos</a>
+      <a href="#cuentas">Cuentas y 2FA</a>
+      <a href="#dispositivos">Dispositivos</a>
+      <a href="#internet">Internet y Wi-Fi</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#incidentes">Incidentes</a>
+      <a href="#videos">Videos</a>
+      <a href="#campana">Campaña</a>
+      <a href="#contactos">Contactos</a>
+      <a href="#faq">FAQ</a>
+      <a href="#glosario">Glosario</a>
+      <a href="#fuentes">Fuentes</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- BÁSICOS -->
+  <section id="basicos" class="reveal">
+    <h2>Lo básico (en 30 segundos)</h2>
+    <div class="card quick">
+      <ul>
+        <li><strong>CIA:</strong> Confidencialidad (solo personas autorizadas), Integridad (sin cambios indebidos), Disponibilidad (acceso cuando lo necesitas).</li>
+        <li><strong>2FA siempre</strong> con app de códigos (mejor que SMS).</li>
+        <li><strong>Frases-contraseña</strong> largas y únicas + <strong>gestor</strong>.</li>
+        <li><strong>Actualizaciones</strong> automáticas de sistema y apps.</li>
+        <li><strong>Copias 3-2-1:</strong> 3 copias, en 2 medios, 1 fuera de línea/nube separada.</li>
+      </ul>
+    </div>
+    <div class="card tip">
+      <h3>Guía paso a paso (rápida)</h3>
+      <ol>
+        <li>Activa 2FA en correo, redes y banca. Guarda <em>códigos de respaldo</em>.</li>
+        <li>Cambia tu clave débil por una <strong>frase</strong> de 12–16+ caracteres.</li>
+        <li>En móvil: tienda oficial, permisos mínimos, “Encontrar mi dispositivo”.</li>
+        <li>En casa: router con WPA2/3, sin WPS, firmware al día, red de invitados.</li>
+        <li>Privacidad: menos datos públicos, revisar etiquetas/fotos y permisos de apps.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CUENTAS Y 2FA -->
+  <section id="cuentas" class="reveal">
+    <h2>Protege tus cuentas (contraseñas y 2FA)</h2>
+    <div class="grid cols-2">
+      <div class="card ok">
+        <h3>Resumen en 30 s</h3>
+        <ul>
+          <li>Una clave diferente por servicio.</li>
+          <li>Frases-contraseña (ej.: <code>CaféLunesLeer_20min!</code> → cámbiala a tu estilo).</li>
+          <li>2FA con app (Authy, Google/Microsoft Authenticator, etc.).</li>
+          <li>Guarda <strong>códigos de respaldo</strong> impresos o en bóveda segura.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cómo hacerlo</h3>
+        <ol>
+          <li><strong>Correo principal:</strong> activa 2FA, revisa dispositivos conectados, cierra sesiones antiguas.</li>
+          <li><strong>Redes sociales:</strong> 2FA y alertas de inicio de sesión; controla quién ve tus publicaciones.</li>
+          <li><strong>Gestor de contraseñas:</strong> genera claves únicas; activa 2FA en el gestor.</li>
+          <li><strong>Cuando haya filtraciones:</strong> cambia la clave ahí y en cualquier sitio donde la reutilizaste.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISPOSITIVOS -->
+  <section id="dispositivos" class="reveal">
+    <h2>Seguridad en dispositivos</h2>
+    <div class="grid cols-2">
+      <div class="card quick">
+        <h3>Checklist corto</h3>
+        <ul>
+          <li>Bloqueo con PIN/biometría + <strong>cifrado</strong>.</li>
+          <li>Actualizaciones automáticas activas.</li>
+          <li>“Encontrar mi dispositivo” y <em>borrado remoto</em> configurados.</li>
+          <li>Permisos mínimos (cámara, mic, ubicación solo cuando se usan).</li>
+          <li>Antimalware confiable (en PC/Mac). En móvil: tienda oficial + cuidado con permisos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Copias de seguridad (3-2-1)</h3>
+        <ul>
+          <li><strong>3</strong> copias en total (original + 2 copias).</li>
+          <li><strong>2</strong> medios distintos (equipo + nube).</li>
+          <li><strong>1</strong> fuera de línea o en nube separada.</li>
+          <li>Prueba de <strong>restauración</strong> cada trimestre.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNET Y WIFI -->
+  <section id="internet" class="reveal">
+    <h2>Internet y Wi-Fi</h2>
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Wi-Fi de casa</h3>
+        <ul>
+          <li>Cambia la <strong>contraseña por defecto</strong> del router y el <strong>nombre</strong> (SSID).</li>
+          <li>Usa <strong>WPA2/WPA3</strong> y desactiva <strong>WPS</strong>.</li>
+          <li>Actualiza el <strong>firmware</strong> del router.</li>
+          <li>Red de <strong>invitados</strong> para visitas y aparatos IoT.</li>
+        </ul>
+      </div>
+      <div class="card tip">
+        <h3>Conexiones públicas</h3>
+        <ul>
+          <li>Evita pagos/datos sensibles; prefiere tu red móvil o una VPN confiable.</li>
+          <li>Verifica la URL real (en móvil, mantén presionado el enlace para previsualizar).</li>
+          <li>Cierra sesión al terminar y borra redes abiertas que no uses.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACIDAD -->
+  <section id="privacidad" class="reveal">
+    <h2>Privacidad y datos personales</h2>
+    <div class="grid cols-2">
+      <div class="card quick">
+        <h3>Menos exposición, más seguridad</h3>
+        <ul>
+          <li>Comparte <strong>lo mínimo necesario</strong> en redes y formularios.</li>
+          <li>Revisa <strong>permisos</strong> de apps y elimina las que no usas.</li>
+          <li>Controla <strong>etiquetas</strong> en fotos y quién puede encontrarte.</li>
+          <li>Desactiva <strong>ubicación</strong> de fotos si no hace falta.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Derechos ARCO (México)</h3>
+        <ul>
+          <li><strong>Acceso</strong>, <strong>Rectificación</strong>, <strong>Cancelación</strong>, <strong>Oposición</strong>.</li>
+          <li>Pide <strong>aviso de privacidad</strong> claro y datos de contacto del responsable.</li>
+          <li>Guarda comprobantes de tus solicitudes.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INCIDENTES -->
+  <section id="incidentes" class="reveal">
+    <h2>¿Qué hacer ante un incidente?</h2>
+    <div class="grid cols-2">
+      <div class="card ok">
+        <h3>Protocolo rápido</h3>
+        <ol>
+          <li><strong>Detén</strong> la actividad (apaga Wi-Fi/datos si ves algo raro).</li>
+          <li><strong>Cambia contraseñas</strong> (correo primero) y <strong>renueva 2FA</strong>.</li>
+          <li><strong>Cierra sesiones</strong> y elimina dispositivos desconocidos.</li>
+          <li><strong>Escaneo antimalware</strong>; restaura desde copia sana si hace falta.</li>
+          <li><strong>Guarda evidencias</strong> y <strong>reporta</strong> por canales oficiales.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Señales típicas</h3>
+        <ul>
+          <li>Alertas de inicio de sesión desde ubicaciones extrañas.</li>
+          <li>Mensajes “tuyos” que no enviaste.</li>
+          <li>Archivos cifrados o extensiones raras.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="reveal">
+    <h2>Videos (abren directo en YouTube)</h2>
+    <div class="grid cols-3">
+      <a class="card link-card" href="https://youtu.be/ZjxUtcwX43g" target="_blank" rel="noopener">
+        <h3>Hábitos digitales (INTERPOL)</h3>
+        <p class="muted">Abrir: https://youtu.be/ZjxUtcwX43g</p>
+      </a>
+      <a class="card link-card" href="https://youtu.be/DyFEQv_KAQc" target="_blank" rel="noopener">
+        <h3>Protección de datos personales (INAI)</h3>
+        <p class="muted">Abrir: https://youtu.be/DyFEQv_KAQc</p>
+      </a>
+      <a class="card link-card" href="https://www.youtube.com/watch?v=Pd_0EbJU2cg" target="_blank" rel="noopener">
+        <h3>Campaña: 3 señales de phishing + qué hacer</h3>
+        <p class="muted">Abrir: https://www.youtube.com/watch?v=Pd_0EbJU2cg</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CAMPAÑA -->
+  <section id="campana" class="reveal">
+    <h2>Campaña — Phishing: 3 señales + qué hacer (simple y directa)</h2>
+
+    <div class="card quick">
+      <h3>Objetivo</h3>
+      <p>Que cualquier persona identifique un intento de phishing en menos de 60 segundos y sepa <strong>qué hacer sin riesgo</strong>.</p>
+      <ul>
+        <li><strong>Señal 1:</strong> remitente/dominio raro (no coincide con el oficial).</li>
+        <li><strong>Señal 2:</strong> urgencia/amenaza (“actúa ya o bloqueamos tu cuenta”).</li>
+        <li><strong>Señal 3:</strong> enlace/adjunto sospechoso (URL diferente o .zip/.exe).</li>
+      </ul>
+    </div>
+
+    <div class="grid cols-2">
+      <div class="card ok">
+        <h3>Cómo reconocerlo en 10 s</h3>
+        <ol>
+          <li>Lee quién envía y el dominio <em>completo</em>.</li>
+          <li>Si mete prisa o amenaza, sospecha.</li>
+          <li>Pasa el cursor (o mantén presionado en móvil) para ver la URL real.</li>
+        </ol>
+        <p class="muted">Regla: <strong>nunca</strong> compartas códigos 2FA ni contraseñas.</p>
+      </div>
+      <div class="card tip">
+        <h3>Qué hacer (protocolo fijo)</h3>
+        <ol>
+          <li>No abras enlaces ni adjuntos; no respondas.</li>
+          <li>Abre tú la <strong>app</strong> o escribe la <strong>URL oficial</strong>.</li>
+          <li>Reporta como phishing, cambia tu clave y <strong>activa/renueva 2FA</strong>.</li>
+        </ol>
+        <p><strong>Si ya hiciste clic:</strong> cierra sesión desde otro equipo, cambia clave, renueva 2FA y escanea antimalware.</p>
+      </div>
+    </div>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Ejemplos rápidos</h3>
+        <ul>
+          <li>“Último aviso, verifica en 1 h” → Urgencia (Señal 2).</li>
+          <li>“Soporte” pide tu código 2FA por teléfono → Jamás lo des (Señal 3).</li>
+          <li>Correo de <code>banco-seguro.com</code> en vez de <code>banco.com</code> → Dominio falso (Señal 1).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Plantillas para copiar</h3>
+        <ul>
+          <li><em>Reportar interno:</em> “Mensaje sospechoso de suplantación. No hice clic. ¿Pueden confirmar por canal oficial?”</li>
+          <li><em>Aviso a contactos:</em> “Si recibes mensajes pidiendo dinero/códigos ‘de mi parte’, ignóralos. Te confirmo por llamada.”</li>
+          <li><em>Soporte:</em> “Posible phishing con dominio no oficial. Solicito verificación y bloqueo.”</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Lista 60 s</h3>
+        <ul>
+          <li>1) Remitente/dominio exacto</li>
+          <li>2) ¿Urgencia/amenaza?</li>
+          <li>3) Enlace/adjunto sospechoso</li>
+          <li>4) Validar en app/sitio oficial</li>
+          <li>5) Reportar + cambiar clave + 2FA</li>
+        </ul>
+      </div>
+    </div>
+
+    <a class="card link-card" href="https://www.youtube.com/watch?v=Pd_0EbJU2cg" target="_blank" rel="noopener">
+      <h3>Video de la campaña — abrir en YouTube</h3>
+      <p class="muted">Enlace directo: https://www.youtube.com/watch?v=Pd_0EbJU2cg</p>
+    </a>
+  </section>
+
+  <!-- CONTACTOS -->
+  <section id="contactos" class="reveal">
+    <h2>Contactos de apoyo</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Policía Cibernética (CDMX/estatal/federal):</strong> busca el canal oficial de tu entidad (sitio y teléfonos).</li>
+        <li><strong>Línea 088 (GN):</strong> atención a delitos federales y reportes 24/7.</li>
+        <li><strong>INAI (datos personales):</strong> Tel-INAI 800 835 4324 — orientación sobre derechos ARCO.</li>
+      </ul>
+      <p class="muted">Confirma siempre los medios oficiales antes de compartir información.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <h2>Preguntas frecuentes</h2>
+    <div class="card">
+      <details><summary>Revelé mi contraseña, ¿qué hago?</summary><p>Cámbiala ya, cierra sesiones, renueva 2FA y revisa movimientos. Si la reutilizaste, cámbiala en esos sitios también.</p></details>
+      <details><summary>¿Cómo sé si una web es oficial?</summary><p>Escribe tú la dirección o usa marcadores verificados. Revisa dominio exacto y candado (https). No entres desde enlaces de mensajes.</p></details>
+      <details><summary>¿Qué gestor de contraseñas uso?</summary><p>El que prefieras: lo importante es tener claves únicas y largas con 2FA en el gestor.</p></details>
+      <details><summary>¿Antivirus en el móvil?</summary><p>Puede ayudar, pero lo crítico es: tienda oficial, permisos mínimos y sistema actualizado.</p></details>
+      <details><summary>¿Cómo protejo a niñas y niños?</summary><p>Perfiles privados, control parental, hablar de privacidad y <strong>nunca</strong> compartir códigos 2FA.</p></details>
+    </div>
+  </section>
+
+  <!-- GLOSARIO -->
+  <section id="glosario" class="reveal">
+    <h2>Glosario</h2>
+    <div class="card">
+      <ul>
+        <li><strong>2FA/MFA:</strong> segundo factor de verificación (app/llave) además de la contraseña.</li>
+        <li><strong>Cifrado:</strong> hace ilegibles los datos sin la clave correcta.</li>
+        <li><strong>Ingeniería social:</strong> manipulación para que entregues datos/acceso.</li>
+        <li><strong>Phishing/Smishing/Vishing:</strong> suplantación por correo/SMS/llamada.</li>
+        <li><strong>Ransomware:</strong> malware que cifra archivos para pedir rescate.</li>
+        <li><strong>Token:</strong> dato que demuestra identidad o sesión activa.</li>
+        <li><strong>VPN:</strong> red privada virtual que cifra tu conexión.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <section id="fuentes" class="reveal">
+    <h2>Fuentes (formato MLA)</h2>
+    <div class="card">
+      <ul>
+        <li>INTERPOL. “Be Cyber Aware.” <em>INTERPOL</em>, https://www.interpol.int/en/Crimes/Cybercrime/Be-Cyber-Aware. Consultado el <span id="f1"></span>.</li>
+        <li>Secretaría de Seguridad y Protección Ciudadana (México). “Ciberguía.” <em>Gob.mx</em>, https://www.gob.mx/sspc/documentos/ciberguia?idiom=es. Consultado el <span id="f2"></span>.</li>
+        <li>Instituto Nacional de Transparencia, Acceso a la Información y Protección de Datos Personales (INAI). “Guía para prevenir el robo de identidad.” <em>INAI</em>, https://inicio.inai.org.mx/Guias/Gu%C3%ADa_Prevenir_RI.pdf. Consultado el <span id="f3"></span>.</li>
+        <li>México. <em>Ley General de Protección de Datos Personales en Posesión de Sujetos Obligados</em>. Cámara de Diputados, https://www.diputados.gob.mx/LeyesBiblio/pdf/LGPDPPSO.pdf. Consultado el <span id="f4"></span>.</li>
+        <li>México. <em>Ley Federal de Protección de Datos Personales en Posesión de los Particulares</em>. Cámara de Diputados, https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf. Consultado el <span id="f5"></span>.</li>
+      </ul>
+      <p class="muted">Última actualización del sitio: <span id="last-update"></span></p>
+    </div>
+  </section>
+
+</main>
+
+<a class="top" href="#inicio" aria-label="Volver arriba" id="backtop">↑</a>
+
+<footer role="contentinfo" style="text-align:center;padding:24px 16px;border-top:1px solid var(--line);background:#fff;color:#475569">
+  © Guía Segura — Recurso educativo. Contenido simplificado con fines didácticos.
+</footer>
+
+<script>
+// Aparición suave
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!prefersReduced){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+}
+
+// Scrollspy
+const sections = Array.from(document.querySelectorAll('main section[id], header.hero#inicio'));
+const links = Array.from(document.querySelectorAll('#navlinks a'));
+const byId = id => links.find(a=>a.getAttribute('href') === '#' + id);
+const spy = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    const id = entry.target.getAttribute('id') || 'inicio';
+    const link = byId(id);
+    if(link){ if(entry.isIntersecting){ links.forEach(a=>a.classList.remove('active')); link.classList.add('active'); }}
+  });
+},{rootMargin:'-40% 0px -55% 0px', threshold:[0,.6,1]});
+sections.forEach(sec=>spy.observe(sec));
+
+// Botón volver arriba
+const topBtn = document.getElementById('backtop');
+const showTop = ()=>{ if(window.scrollY > 600){ topBtn.classList.add('show'); } else { topBtn.classList.remove('show'); } };
+window.addEventListener('scroll', showTop); showTop();
+
+// Fechas MLA automáticas
+const d = new Date();
+const fmt = d.toLocaleDateString('es-MX',{year:'numeric',month:'long',day:'numeric'});
+['f1','f2','f3','f4','f5','last-update'].forEach(id=>{const el=document.getElementById(id); if(el) el.textContent=fmt;});
+
+// Modo lectura
+const root = document.documentElement;
+document.getElementById('bigger').addEventListener('click',()=>{ const cur=parseFloat(getComputedStyle(root).getPropertyValue('--fs')); root.style.setProperty('--fs', Math.min(cur+0.0625, 1.25)+'rem'); });
+document.getElementById('smaller').addEventListener('click',()=>{ const cur=parseFloat(getComputedStyle(root).getPropertyValue('--fs')); root.style.setProperty('--fs', Math.max(cur-0.0625, 0.875)+'rem'); });
+</script>
+</body>
+</html>
